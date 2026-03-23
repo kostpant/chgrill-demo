@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corinthian House Grill | Ψησταριά Κόρινθος από το 1987</title>
+  <meta name="description" content="Corinthian House Grill – Η παραδοσιακή ψησταριά της Κορίνθου από το 1987. Φρέσκα κρέατα, παραδοσιακές γεύσεις, οικογενειακή ατμόσφαιρα. Τηλ: 27410 21100">
+  <meta name="keywords" content="Corinthian House Grill, ψησταριά Κόρινθος, εστιατόριο Κόρινθος, grill Κόρινθος, Πετρόπουλος">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Corinthian House Grill | Κόρινθος">
+  <meta property="og:description" content="Παραδοσιακή ψησταριά στη Κόρινθο από το 1987. Φρέσκα κρέατα, ελληνικές γεύσεις.">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:locale" content="el_GR">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Corinthian House Grill",
+    "telephone": "+302741021100",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Εθνικής Αντιστάσεως 14",
+      "postalCode": "201 00",
+      "addressLocality": "Κόρινθος",
+      "addressCountry": "GR"
+    },
+    "servesCuisine": "Greek",
+    "priceRange": "€€",
+    "foundingDate": "1987",
+    "openingHours": "Mo-Su 12:00-24:00"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #1a0e08;
+      color: #f0e6d6;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── CSS VARS ─────────────────────────────────────────── */
+    :root {
+      --primary:    #8B1A1A;   /* deep red / burgundy */
+      --secondary:  #5C3D2E;   /* warm dark brown */
+      --accent:     #C8963C;   /* warm gold */
+      --accent2:    #D4A853;   /* lighter gold */
+      --bg-dark:    #1a0e08;   /* very dark warm */
+      --bg-mid:     #2a1810;   /* mid dark */
+      --bg-card:    #221409;   /* card bg */
+      --text:       #f0e6d6;   /* warm cream */
+      --text-muted: #b09070;   /* muted warm */
+      --border:     rgba(200, 150, 60, 0.2);
+    }
+
+    /* ─── UTILITIES ────────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #a02020; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(139,26,26,0.4); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn-outline:hover { background: var(--accent); color: #1a0e08; }
+    .btn-gold { background: var(--accent); color: #1a0e08; font-weight: 700; }
+    .btn-gold:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,150,60,0.4); }
+    .btn-full { width: 100%; text-align: center; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .section-header p { color: var(--text-muted); max-width: 540px; margin: 0 auto; }
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      margin: 16px auto 20px;
+      border-radius: 2px;
+    }
+
+    /* ─── REVEAL ANIMATION ─────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── NAVBAR ───────────────────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    .navbar.scrolled {
+      background: rgba(26, 14, 8, 0.97);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.5);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--text); font-weight: 400; }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .btn-nav {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: background 0.2s;
+    }
+    .btn-nav:hover { background: #a02020; }
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .burger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .hero-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.55);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(26,14,8,0.85) 0%,
+        rgba(139,26,26,0.35) 50%,
+        rgba(26,14,8,0.7) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 64px;
+      align-items: center;
+      padding-top: 80px;
+    }
+    .hero-left {}
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200,150,60,0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 7px 18px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .hero-title em {
+      display: block;
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(240,230,214,0.85);
+      max-width: 480px;
+      margin-bottom: 36px;
+      line-height: 1.8;
+    }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+    .hero-trust {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .trust-icon {
+      width: 40px; height: 40px;
+      background: rgba(200,150,60,0.15);
+      border: 1px solid rgba(200,150,60,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .trust-label { font-size: 0.85rem; color: var(--text-muted); line-height: 1.3; }
+    .trust-label strong { display: block; color: var(--text); font-size: 0.95rem; }
+
+    /* ─── HERO FORM ────────────────────────────────────────── */
+    .hero-form-card {
+      background: rgba(34, 20, 9, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 32px;
+      backdrop-filter: blur(12px);
+    }
+    .form-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .form-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px; }
+    .form-group { margin-bottom: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea,
+    .form-row input,
+    .form-row select {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(200,150,60,0.25);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus,
+    .form-row input:focus,
+    .form-row select:focus {
+      border-color: var(--accent);
+    }
+    .form-group input::placeholder,
+    .form-row input::placeholder { color: var(--text-muted); }
+    select option { background: #2a1810; color: var(--text); }
+    .form-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+    .form-note a { color: var(--accent); }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 32px 16px;
+    }
+    .form-success .check { font-size: 3rem; margin-bottom: 12px; }
+    .form-success h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 8px; }
+    .form-success p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ─── STATS BAR ────────────────────────────────────────── */
+    .stats-bar {
+      background: var(--primary);
+      padding: 28px 0;
+    }
+    .stats-inner {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+    }
+
+    /* ─── MENU / SPECIALTIES ───────────────────────────────── */
+    .menu-section {
+      padding: 100px 0;
+      background: var(--bg-dark);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 32px 28px;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+      border-color: rgba(200,150,60,0.5);
+    }
+    .menu-icon { font-size: 2.2rem; margin-bottom: 16px; }
+    .menu-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .menu-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ─── GALLERY ──────────────────────────────────────────── */
+    .gallery-section {
+      padding: 80px 0;
+      background: var(--bg-mid);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 240px 240px;
+      gap: 12px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 8px;
+      position: relative;
+    }
+    .gallery-large { grid-row: 1 / 3; }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,14,8,0.5), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ─── ABOUT ────────────────────────────────────────────── */
+    .about-section {
+      padding: 100px 0;
+      background: var(--bg-dark);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .about-badge-float {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: var(--primary);
+      color: #fff;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 4px solid var(--bg-dark);
+    }
+    .about-badge-float .badge-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .about-badge-float .badge-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--text);
+      margin-bottom: 20px;
+      line-height: 1.25;
+    }
+    .about-text h2 em { color: var(--accent); font-style: italic; }
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.85;
+    }
+    .about-owners {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 28px 0;
+    }
+    .owners-icon { font-size: 2rem; }
+    .owners-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .owners-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--accent); }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .feature::before {
+      content: '✦';
+      color: var(--accent);
+      font-size: 0.7rem;
+    }
+
+    /* ─── REVIEWS ──────────────────────────────────────────── */
+    .reviews-section {
+      padding: 100px 0;
+      background: var(--bg-mid);
+    }
+    .rating-summary {
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 32px 28px;
+      position: relative;
+    }
+    .review-card::before {
+      content: '"';
+      position: absolute;
+      top: 16px; right: 24px;
+      font-size: 4rem;
+      color: rgba(200,150,60,0.15);
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+    .review-stars { color: var(--accent); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .review-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .review-avatar {
+      width: 40px; height: 40px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: #fff;
+      font-weight: 700;
+    }
+    .review-name { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+    .review-via { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ─── CONTACT ──────────────────────────────────────────── */
+    .contact-section {
+      padding: 100px 0;
+      background: var(--bg-dark);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contact-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+    .contact-items { display: flex; flex-direction: column; gap: 20px; margin-bottom: 36px; }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .contact-icon {
+      width: 48px; height: 48px;
+      min-width: 48px;
+      background: rgba(139,26,26,0.2);
+      border: 1px solid rgba(139,26,26,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+    .contact-detail { flex: 1; }
+    .contact-detail strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .contact-detail a, .contact-detail span {
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .contact-detail a:hover { color: var(--accent); }
+    .contact-map {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .contact-map iframe {
+      width: 100%;
+      height: 380px;
+      border: 0;
+      display: block;
+      filter: grayscale(30%) sepia(20%);
+    }
+
+    /* ─── FOOTER ───────────────────────────────────────────── */
+    .footer {
+      background: #0f0805;
+      border-top: 1px solid var(--border);
+      padding: 60px 0 0;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .footer-tagline { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+    .footer-col h4 {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { font-size: 0.9rem; color: var(--text-muted); transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--text); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .footer-bottom a { color: var(--accent); margin-left: 4px; }
+
+    /* ─── FAB CALL ─────────────────────────────────────────── */
+    .fab-call {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 60px; height: 60px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 8px 24px rgba(139,26,26,0.5);
+      z-index: 999;
+      animation: pulse-fab 2.5s infinite;
+      transition: transform 0.2s;
+    }
+    .fab-call:hover { transform: scale(1.1); }
+    @keyframes pulse-fab {
+      0%, 100% { box-shadow: 0 8px 24px rgba(139,26,26,0.5); }
+      50% { box-shadow: 0 8px 36px rgba(139,26,26,0.75), 0 0 0 8px rgba(139,26,26,0.1); }
+    }
+
+    /* ─── MOBILE NAV ───────────────────────────────────────── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: rgba(26,14,8,0.98);
+      padding: 20px 24px 28px;
+      border-bottom: 1px solid var(--border);
+      z-index: 999;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+    .mobile-menu ul a { font-size: 1.1rem; color: var(--text); }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links, .btn-nav { display: none; }
+      .burger { display: flex; }
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-form-card { max-width: 480px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-badge-float { right: 12px; bottom: -12px; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px 200px 200px;
+      }
+      .gallery-large { grid-row: auto; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-features { grid-template-columns: 1fr; }
+      .stats-inner { gap: 16px; }
+      .hero-ctas { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">CHGrill <span>Κόρινθος</span></a>
+      <ul class="nav-links">
+        <li><a href="#menu">Μενού</a></li>
+        <li><a href="#about">Ιστορία</a></li>
+        <li><a href="#reviews">Κριτικές</a></li>
+        <li><a href="#contact">Επικοινωνία</a></li>
+      </ul>
+      <a href="tel:2741021100" class="btn-nav">📞 Κράτηση</a>
+      <button class="burger" id="burger" aria-label="Μενού">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#menu">Μενού</a></li>
+      <li><a href="#about">Ιστορία</a></li>
+      <li><a href="#reviews">Κριτικές</a></li>
+      <li><a href="#contact">Επικοινωνία</a></li>
+    </ul>
+    <a href="tel:2741021100" class="btn btn-primary btn-full">📞 Καλέστε Τώρα</a>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <img
+        src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1800&q=80"
+        alt="Corinthian House Grill — ψησταριά Κόρινθος"
+        class="hero-img"
+      >
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+      <!-- Left: copy -->
+      <div class="hero-left">
+        <div class="hero-badge reveal">🔥 Από το 1987 · Κόρινθος</div>
+        <h1 class="hero-title reveal">
+          Corinthian<br>
+          <em>House Grill</em>
+        </h1>
+        <p class="hero-sub reveal">
+          Η παραδοσιακή ψησταριά της Κορίνθου. Φρέσκα κρέατα, ζωντανή φωτιά,
+          γεύσεις που κρατάνε μνήμες — όπως κάθε φορά, από το 1987.
+        </p>
+        <div class="hero-ctas reveal">
+          <a href="#reservation" class="btn btn-gold">Κράτηση Τραπεζιού</a>
+          <a href="tel:2741021100" class="btn btn-outline">📞 27410 21100</a>
+        </div>
+        <div class="hero-trust reveal">
+          <div class="trust-item">
+            <div class="trust-icon">⭐</div>
+            <div class="trust-label">
+              <strong>4.7 / 5</strong>
+              Google Reviews
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">🏛️</div>
+            <div class="trust-label">
+              <strong>38 Χρόνια</strong>
+              Στη ψησταριά
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">🥩</div>
+            <div class="trust-label">
+              <strong>100% Φρέσκο</strong>
+              Κάθε μέρα
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="hero-form-card reveal" id="reservation">
+        <h2 class="form-heading">Κράτηση Τραπεζιού</h2>
+        <p class="form-sub">Κλείστε θέση γρήγορα — συνήθως απαντάμε σε &lt;30 λεπτά</p>
+
+        <form id="reservationForm" onsubmit="handleReservation(event)">
+          <div class="form-row">
+            <input type="text" name="name" placeholder="Ονοματεπώνυμο" required>
+            <input type="tel" name="phone" placeholder="Τηλέφωνο" required>
+          </div>
+          <div class="form-row">
+            <input type="date" name="date" required>
+            <select name="time">
+              <option value="">Ώρα</option>
+              <option>12:00</option><option>13:00</option><option>14:00</option>
+              <option>15:00</option><option>19:00</option><option>20:00</option>
+              <option>21:00</option><option>22:00</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <select name="guests">
+              <option value="">Αριθμός ατόμων</option>
+              <option>1 - 2 άτομα</option>
+              <option>3 - 4 άτομα</option>
+              <option>5 - 6 άτομα</option>
+              <option>7 - 10 άτομα</option>
+              <option>10+ άτομα</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <input type="text" name="notes" placeholder="Ειδικές παρατηρήσεις (προαιρετικό)">
+          </div>
+          <button type="submit" class="btn btn-gold btn-full">
+            Αποστολή Κράτησης →
+          </button>
+          <p class="form-note">Ή καλέστε απευθείας: <a href="tel:2741021100">27410 21100</a></p>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="check">✅</div>
+          <h3>Η κράτηση λήφθηκε!</h3>
+          <p>Θα σας καλέσουμε σύντομα για επιβεβαίωση.<br>
+          Σας περιμένουμε στο Corinthian House Grill!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       STATS BAR
+  ════════════════════════════════════════════════════════ -->
+  <div class="stats-bar">
+    <div class="container stats-inner">
+      <div class="stat reveal">
+        <span class="stat-num">1987</span>
+        <span class="stat-label">Έτος ίδρυσης</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-num">4.7⭐</span>
+        <span class="stat-label">Google Rating</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-num">38+</span>
+        <span class="stat-label">Χρόνια εμπειρίας</span>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Φρέσκα υλικά</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       MENU / SPECIALTIES
+  ════════════════════════════════════════════════════════ -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal">Το Μενού μας</span>
+        <h2 class="reveal">Γεύσεις που δεν ξεχνιούνται</h2>
+        <div class="divider reveal"></div>
+        <p class="reveal">Φρέσκα υλικά κάθε πρωί, παραδοσιακές ελληνικές συνταγές,
+        και η μαγεία μιας γνήσιας ξυλοκάρβουνης ψησταριάς.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card reveal">
+          <div class="menu-icon">🥩</div>
+          <h3>Κρέατα στα Κάρβουνα</h3>
+          <p>Μπριζόλες, κοτολέτες και κεμπάπ στη γνήσια ξυλοκάρβουνη ψησταριά — τραγανά έξω, ζουμερά μέσα.</p>
+        </div>
+        <div class="menu-card reveal">
+          <div class="menu-icon">🍖</div>
+          <h3>Σουβλάκια & Σπιέδος</h3>
+          <p>Χοιρινό, κοτόπουλο και αρνίσιο σουβλάκι από κρέας της ημέρας. Ο σπιέδος γυρίζει κάθε μέρα.</p>
+        </div>
+        <div class="menu-card reveal">
+          <div class="menu-icon">🫙</div>
+          <h3>Ορεκτικά & Σαλάτες</h3>
+          <p>Τζατζίκι, ταραμοσαλάτα, χωριάτικη σαλάτα — φτιαγμένα με φρέσκα υλικά κάθε μέρα.</p>
+        </div>
+        <div class="menu-card reveal">
+          <div class="menu-icon">🐑</div>
+          <h3>Αρνί & Κατσίκι</h3>
+          <p>Επιλεγμένο αρνί και κατσίκι από τοπικούς παραγωγούς. Κυριακή = ξεροψημένο αρνάκι.</p>
+        </div>
+        <div class="menu-card reveal">
+          <div class="menu-icon">🍷</div>
+          <h3>Κρασί & Ποτά</h3>
+          <p>Κρητικά και πελοποννησιακά κρασιά βαρελίσια, μπύρα στο ποτήρι, αναψυκτικά παγωμένα.</p>
+        </div>
+        <div class="menu-card reveal">
+          <div class="menu-icon">🍮</div>
+          <h3>Επιδόρπια</h3>
+          <p>Γλυκά του κουταλιού, φρέσκα φρούτα εποχής, και παγωτό για να κλείσετε γλυκά.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       GALLERY
+  ════════════════════════════════════════════════════════ -->
+  <section class="gallery-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal">Gallery</span>
+        <h2 class="reveal">Η ατμόσφαιρά μας</h2>
+        <div class="divider reveal"></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item gallery-large reveal">
+          <img
+            src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80"
+            alt="Ψησταριά — Corinthian House Grill"
+          >
+        </div>
+        <div class="gallery-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&q=80"
+            alt="Φρέσκα κρέατα"
+          >
+        </div>
+        <div class="gallery-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600&q=80"
+            alt="Γεύμα στο εστιατόριο"
+          >
+        </div>
+        <div class="gallery-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80"
+            alt="Ατμόσφαιρα εστιατορίου"
+          >
+        </div>
+        <div class="gallery-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80"
+            alt="Σαλάτα & ορεκτικά"
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       ABOUT
+  ════════════════════════════════════════════════════════ -->
+  <section class="about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-image-wrap reveal">
+        <img
+          src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=800&q=80"
+          alt="Η ιστορία του Corinthian House Grill"
+          class="about-img"
+        >
+        <div class="about-badge-float">
+          <span class="badge-year">1987</span>
+          <span class="badge-label">Από τότε</span>
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <span class="section-tag">Η Ιστορία μας</span>
+        <h2>Τριάντα οκτώ χρόνια<br><em>οικογενειακής παράδοσης</em></h2>
+
+        <p>
+          Το 1987 ο Φώτης Πετρόπουλος άναψε την πρώτη ξυλοκάρβουνη φωτιά στην Εθνικής Αντιστάσεως 14.
+          Τότε ήταν μια απλή ψησταριά στη γειτονιά. Σήμερα, είναι ένας θεσμός για ολόκληρη την Κόρινθο.
+        </p>
+        <p>
+          Ο γιος του, Θανάσης, συνεχίζει με την ίδια φιλοσοφία: φρέσκα υλικά κάθε πρωί,
+          κρέας από επιλεγμένους τοπικούς παραγωγούς, και μαγειρική χωρίς συντομεύσεις.
+          Αυτό που ξεκίνησε ως οικογενειακή επιχείρηση έγινε το αγαπημένο τραπέζι χιλιάδων Κορινθίων.
+        </p>
+
+        <div class="about-owners">
+          <div class="owners-icon">👨‍👦</div>
+          <div>
+            <div class="owners-label">Ιδιοκτήτες</div>
+            <div class="owners-name">Φώτης &amp; Θανάσης Πετρόπουλος</div>
+          </div>
+        </div>
+
+        <div class="about-features">
+          <div class="feature">Φρέσκα κρέατα κάθε ημέρα</div>
+          <div class="feature">Τοπικοί παραγωγοί</div>
+          <div class="feature">Ξυλοκάρβουνη ψησταριά</div>
+          <div class="feature">Παραδοσιακές συνταγές</div>
+          <div class="feature">Οικογενειακό περιβάλλον</div>
+          <div class="feature">38 χρόνια εμπειρίας</div>
+        </div>
+
+        <a href="tel:2741021100" class="btn btn-primary">📞 27410 21100</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       REVIEWS
+  ════════════════════════════════════════════════════════ -->
+  <section class="reviews-section" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag reveal">Κριτικές</span>
+        <h2 class="reveal">Τι λένε οι πελάτες μας</h2>
+        <div class="divider reveal"></div>
+        <p class="rating-summary reveal">⭐ 4.7 / 5 · Βασισμένο σε 200+ αξιολογήσεις στο Google</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            "Το καλύτερο κρέας που έχω φάει στη ζωή μου. Ο σπιέδος είναι κάτι άλλο —
+            ζουμερός, ευωδιαστός, ακριβώς όπως το φαντάζεσαι. Πάμε κάθε Κυριακή εδώ και χρόνια."
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">Γ</div>
+            <div>
+              <div class="review-name">Γιώργης Κ.</div>
+              <div class="review-via">Google Maps</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            "Αυτή η ψησταριά είναι θεσμός. Ο Θανάσης είναι πάντα εκεί, χαμογελαστός,
+            φροντίζει για όλους. Το φαγητό είναι σπιτικό, γεμάτο, και σε τιμή που δεν πιστεύεις."
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">Μ</div>
+            <div>
+              <div class="review-name">Μαρία Π.</div>
+              <div class="review-via">Google Maps</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            "38 χρόνια αριστεία δεν είναι τύχη. Η μπριζόλα ήταν τέλεια, το ψωμί ζεστό,
+            η σαλάτα φρέσκια. Αυτά τα μέρη είναι σπάνια — να τα κρατάτε σφιχτά!"
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">Ν</div>
+            <div>
+              <div class="review-name">Νίκος Σ.</div>
+              <div class="review-via">Google Maps</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       CONTACT
+  ════════════════════════════════════════════════════════ -->
+  <section class="contact-section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info reveal">
+        <span class="section-tag">Επικοινωνία</span>
+        <h2>Βρείτε μας στην Κόρινθο</h2>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-detail">
+              <strong>Τηλέφωνο</strong>
+              <a href="tel:2741021100">27410 21100</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-detail">
+              <strong>Διεύθυνση</strong>
+              <span>Εθνικής Αντιστάσεως 14, 201 00, Κόρινθος</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div class="contact-detail">
+              <strong>Ωράριο Λειτουργίας</strong>
+              <span>Καθημερινά 12:00 – 24:00</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📅</div>
+            <div class="contact-detail">
+              <strong>Κρατήσεις</strong>
+              <span>Δεχόμαστε τηλεφωνικά ή online</span>
+            </div>
+          </div>
+        </div>
+        <a href="tel:2741021100" class="btn btn-primary">Καλέστε για Κράτηση</a>
+      </div>
+
+      <div class="contact-map reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3155.7!2d22.928!3d37.9382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z37.9382,22.928!5e0!3m2!1sel!2sgr!4v1710000000000!5m2!1sel!2sgr&q=Εθνικής+Αντιστάσεως+14,+Κόρινθος"
+          title="Corinthian House Grill — Χάρτης"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-logo">Corinthian House Grill</span>
+        <p class="footer-tagline">
+          Παραδοσιακή ψησταριά στην Κόρινθο από το 1987.<br>
+          Φρέσκα κρέατα, ζωντανή φωτιά, ελληνικές γεύσεις.
+        </p>
+        <a href="tel:2741021100" class="btn btn-outline" style="font-size:0.85rem; padding:10px 20px;">
+          📞 27410 21100
+        </a>
+      </div>
+      <div class="footer-col">
+        <h4>Πλοήγηση</h4>
+        <ul>
+          <li><a href="#menu">Μενού</a></li>
+          <li><a href="#about">Η Ιστορία μας</a></li>
+          <li><a href="#reviews">Κριτικές</a></li>
+          <li><a href="#contact">Επικοινωνία</a></li>
+          <li><a href="#reservation">Κράτηση</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Στοιχεία</h4>
+        <ul>
+          <li><a href="#">Εθνικής Αντιστάσεως 14</a></li>
+          <li><a href="#">201 00 Κόρινθος</a></li>
+          <li><a href="tel:2741021100">27410 21100</a></li>
+          <li><a href="#">Καθημερινά 12:00 – 24:00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>
+        © 2026 Corinthian House Grill · Φώτης &amp; Θανάσης Πετρόπουλος ·
+        Εθνικής Αντιστάσεως 14, Κόρινθος
+        <br>
+        <a href="#" style="opacity:0.5; font-size:0.78rem;">Demo site — EA-KOSTPAN</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- FAB -->
+  <a href="tel:2741021100" class="fab-call" aria-label="Κλήση 27410 21100" title="Καλέστε μας">
+    📞
+  </a>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════════════════════════════ -->
+  <script>
+    // ── Navbar scroll ──────────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ── Mobile burger ──────────────────────────────────────
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // ── Reveal on scroll ───────────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    // ── Reservation form ───────────────────────────────────
+    function handleReservation(e) {
+      e.preventDefault();
+      const form = e.target;
+      const name = form.name.value;
+      const phone = form.phone.value;
+      const date  = form.date.value;
+
+      // In a real setup this POSTs to a backend / sends email
+      // For demo, just show success state
+      form.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+
+      // Log to console for demo purposes
+      console.log('Reservation:', { name, phone, date });
+    }
+
+    // ── Set min date on date picker to today ───────────────
+    const dateInput = document.querySelector('input[type="date"]');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.setAttribute('min', today);
+    }
+  </script>
+</body>
+</html>
